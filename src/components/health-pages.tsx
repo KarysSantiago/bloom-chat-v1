@@ -1,4 +1,4 @@
-import { Activity, CalendarDays, Check, ChevronRight, Download, Edit3, HeartPulse, Link2, Moon, Plus, Scale, Smartphone, Trash2, TrendingUp } from "lucide-react";
+import { Activity, CalendarDays, Check, ChevronRight, Download, Edit3, HeartPulse, Moon, Plus, Scale, Smartphone, Trash2, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
