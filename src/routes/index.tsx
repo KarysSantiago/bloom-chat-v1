@@ -5,14 +5,22 @@ import { ChatHub } from "@/components/chat-hub";
 // __root.tsx, and ships no og:image so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "Alma — Tu acompañante de salud metabólica" },
-    { name: "description", content: "Conversación privada y seguimiento diario para tu bienestar metabólico." },
-    { property: "og:title", content: "Alma — Tu acompañante de salud metabólica" },
-    { property: "og:description", content: "Conversación privada y seguimiento diario para tu bienestar metabólico." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "Alma — Tu acompañante de salud metabólica" },
+      {
+        name: "description",
+        content: "Conversación privada y seguimiento diario para tu bienestar metabólico.",
+      },
+      { property: "og:title", content: "Alma — Tu acompañante de salud metabólica" },
+      {
+        property: "og:description",
+        content: "Conversación privada y seguimiento diario para tu bienestar metabólico.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 

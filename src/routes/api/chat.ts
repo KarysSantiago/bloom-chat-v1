@@ -19,7 +19,9 @@ export const Route = createFileRoute("/api/chat")({
             return new Response(null, { status: 499 });
           }
           console.error("Alma chat error", error);
-          return new Response("No pude responder en este momento. Inténtalo de nuevo.", { status: 500 });
+          return new Response("No pude responder en este momento. Inténtalo de nuevo.", {
+            status: 500,
+          });
         }
       },
     },

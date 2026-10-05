@@ -165,4 +165,9 @@
   }
 }
 
-button, a, input, textarea { letter-spacing: 0; }
+button,
+a,
+input,
+textarea {
+  letter-spacing: 0;
+}
