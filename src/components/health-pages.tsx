@@ -21,7 +21,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { PageHeading } from "@/components/page-heading";
@@ -95,21 +95,23 @@ export function DashboardPage() {
   const [range, setRange] = useState("7d");
   const [editing, setEditing] = useState<string | null>(null);
   const [customRange, setCustomRange] = useState(false);
-  const [metrics, setMetrics] = useState<DashboardMetrics>(() =>
-    readLocal("alma-metabolic-dashboard", {
-      adherence: 86,
-      calories: 1680,
-      protein: 92,
-      carbs: 148,
-      fiber: 27,
-      fats: 58,
-      caffeine: 110,
-      activity: 184,
-      strength: 70,
-      walking: 82,
-      yoga: 32,
-    }),
-  );
+  const defaultMetrics: DashboardMetrics = {
+    adherence: 86,
+    calories: 1680,
+    protein: 92,
+    carbs: 148,
+    fiber: 27,
+    fats: 58,
+    caffeine: 110,
+    activity: 184,
+    strength: 70,
+    walking: 82,
+    yoga: 32,
+  };
+  const [metrics, setMetrics] = useState<DashboardMetrics>(defaultMetrics);
+  useEffect(() => {
+    setMetrics(readLocal("alma-metabolic-dashboard", defaultMetrics));
+  }, []);
   const update = (key: keyof typeof metrics, value: number) => {
     const next = { ...metrics, [key]: value };
     setMetrics(next);
