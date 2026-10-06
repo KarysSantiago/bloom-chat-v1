@@ -77,11 +77,25 @@ function Section({
   );
 }
 
+type DashboardMetrics = {
+  adherence: number;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fiber: number;
+  fats: number;
+  caffeine: number;
+  activity: number;
+  strength: number;
+  walking: number;
+  yoga: number;
+};
+
 export function DashboardPage() {
   const [range, setRange] = useState("7d");
   const [editing, setEditing] = useState<string | null>(null);
   const [customRange, setCustomRange] = useState(false);
-  const [metrics, setMetrics] = useState(() =>
+  const [metrics, setMetrics] = useState<DashboardMetrics>(() =>
     readLocal("alma-metabolic-dashboard", {
       adherence: 86,
       calories: 1680,
@@ -148,7 +162,7 @@ function CardTitle({ icon, title, period }: { icon: React.ReactNode; title: stri
 function ClinicalStat({ label, value, detail, icon }: { label: string; value: string; detail?: string; icon: React.ReactNode }) { return <div className="flex items-start gap-3 sm:border-r sm:last:border-0"><span className="mt-1 text-blush-foreground [&>svg]:size-5">{icon}</span><div><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 font-display text-2xl font-semibold">{value}</p>{detail && <p className="mt-1 text-xs text-muted-foreground">{detail}</p>}</div></div>; }
 function MetricBar({ label, value, target, unit, tone }: { label: string; value: number; target: number; unit: string; tone: string }) { const toneClass = tone === "blush" ? "[&>div]:bg-blush-foreground" : tone === "lavender" ? "[&>div]:bg-chart-4" : tone === "success" ? "[&>div]:bg-success" : ""; return <div><div className="mb-2 flex justify-between text-xs"><span>{label}</span><span><strong>{value}{unit}</strong> / {target}{unit}</span></div><Progress value={(value / target) * 100} className={toneClass} /></div>; }
 function Discipline({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) { return <div className="rounded-md bg-muted p-3 text-center"><span className="mx-auto flex size-8 items-center justify-center text-primary [&>svg]:size-5">{icon}</span><p className="mt-2 text-xs text-muted-foreground">{label}</p><p className="text-sm font-semibold">{value} min</p></div>; }
-function EditMetricDialog({ section, onClose, metrics, update }: { section: string | null; onClose: () => void; metrics: Record<string, number>; update: (key: keyof typeof metrics, value: number) => void }) { const fields = section === "adherencia" ? [["adherence", "Adherencia", "%"]] : section === "nutricion" ? [["calories", "Calorías", "kcal"], ["protein", "Proteínas", "g"], ["carbs", "Carbohidratos", "g"], ["fiber", "Fibra", "g"], ["fats", "Grasas saludables", "g"], ["caffeine", "Cafeína", "mg"]] : section === "actividad" ? [["activity", "Total", "min"], ["strength", "Fuerza", "min"], ["walking", "Caminata", "min"], ["yoga", "Yoga", "min"]] : []; return <Dialog open={section !== null} onOpenChange={(open) => !open && onClose()}><DialogContent className="max-w-xl"><DialogHeader><DialogTitle className="font-display text-2xl">Corregir {section === "nutricion" ? "nutrición" : section === "actividad" ? "actividad" : section === "adherencia" ? "adherencia" : "datos metabólicos"}</DialogTitle><DialogDescription>Ajusta solo los datos que necesites. Los cambios se guardan en este dispositivo.</DialogDescription></DialogHeader>{fields.length ? <div className="grid gap-4 py-2 sm:grid-cols-2">{fields.map(([key, label, unit]) => <label key={key} className="text-xs font-medium text-muted-foreground">{label}<div className="mt-2 flex items-center gap-2"><Input type="number" value={metrics[key]} onChange={(e) => update(key, Number(e.target.value))} /><span>{unit}</span></div></label>)}</div> : <div className="rounded-md bg-warm p-4 text-sm text-muted-foreground">Este bloque se ajusta desde {section === "ciclo" ? "Periodo" : section === "animo" ? "Ánimo" : "los módulos correspondientes"} para conservar su historial.</div>}<DialogFooter><Button onClick={() => { onClose(); toast.success("Cambios guardados"); }}><Check /> Guardar cambios</Button></DialogFooter></DialogContent></Dialog>; }
+function EditMetricDialog({ section, onClose, metrics, update }: { section: string | null; onClose: () => void; metrics: DashboardMetrics; update: (key: keyof DashboardMetrics, value: number) => void }) { const fields: Array<[keyof DashboardMetrics, string, string]> = section === "adherencia" ? [["adherence", "Adherencia", "%"]] : section === "nutricion" ? [["calories", "Calorías", "kcal"], ["protein", "Proteínas", "g"], ["carbs", "Carbohidratos", "g"], ["fiber", "Fibra", "g"], ["fats", "Grasas saludables", "g"], ["caffeine", "Cafeína", "mg"]] : section === "actividad" ? [["activity", "Total", "min"], ["strength", "Fuerza", "min"], ["walking", "Caminata", "min"], ["yoga", "Yoga", "min"]] : []; return <Dialog open={section !== null} onOpenChange={(open) => !open && onClose()}><DialogContent className="max-w-xl"><DialogHeader><DialogTitle className="font-display text-2xl">Corregir {section === "nutricion" ? "nutrición" : section === "actividad" ? "actividad" : section === "adherencia" ? "adherencia" : "datos metabólicos"}</DialogTitle><DialogDescription>Ajusta solo los datos que necesites. Los cambios se guardan en este dispositivo.</DialogDescription></DialogHeader>{fields.length ? <div className="grid gap-4 py-2 sm:grid-cols-2">{fields.map(([key, label, unit]) => <label key={key} className="text-xs font-medium text-muted-foreground">{label}<div className="mt-2 flex items-center gap-2"><Input type="number" value={metrics[key]} onChange={(e) => update(key, Number(e.target.value))} /><span>{unit}</span></div></label>)}</div> : <div className="rounded-md bg-warm p-4 text-sm text-muted-foreground">Este bloque se ajusta desde {section === "ciclo" ? "Periodo" : section === "animo" ? "Ánimo" : "los módulos correspondientes"} para conservar su historial.</div>}<DialogFooter><Button onClick={() => { onClose(); toast.success("Cambios guardados"); }}><Check /> Guardar cambios</Button></DialogFooter></DialogContent></Dialog>; }
 
 export function PeriodPage() {
   const [entries, setEntries] = useState<PeriodEntry[]>(() =>
@@ -337,6 +351,7 @@ export function SettingsPage() {
   const [watch, setWatch] = useState(false);
   const [medName, setMedName] = useState("");
   const [memory, setMemory] = useState("");
+  const [editingMemory, setEditingMemory] = useState<number | null>(null);
   const saveMeds = (next: Medicine[]) => {
     setMeds(next);
     writeLocal("alma-meds", next);
@@ -473,22 +488,36 @@ export function SettingsPage() {
               <span className="rounded-full bg-lavender px-2 py-1 text-[10px] font-semibold">
                 {item.category}
               </span>
-              <Input
-                value={item.text}
-                onChange={(e) =>
-                  saveMemories(
-                    memories.map((m) => (m.id === item.id ? { ...m, text: e.target.value } : m)),
-                  )
-                }
-                className="border-0 shadow-none"
-              />
+              {editingMemory === item.id ? (
+                <Input
+                  autoFocus
+                  value={item.text}
+                  onChange={(e) =>
+                    saveMemories(
+                      memories.map((m) =>
+                        m.id === item.id ? { ...m, text: e.target.value } : m,
+                      ),
+                    )
+                  }
+                  className="min-w-0 flex-1"
+                />
+              ) : (
+                <p className="min-w-0 flex-1 text-sm">{item.text}</p>
+              )}
               <Button
-                variant="ghost"
-                size="icon"
+                variant="outline"
+                size="sm"
+                onClick={() => setEditingMemory(editingMemory === item.id ? null : item.id)}
+              >
+                <Edit3 /> {editingMemory === item.id ? "Listo" : "Editar"}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => saveMemories(memories.filter((m) => m.id !== item.id))}
                 aria-label="Eliminar memoria"
               >
-                <Trash2 />
+                <Trash2 /> <span className="hidden sm:inline">Eliminar</span>
               </Button>
             </div>
           ))}
