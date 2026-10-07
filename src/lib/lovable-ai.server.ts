@@ -45,7 +45,7 @@ async function withRunId(response: Response, gateway: ReturnType<typeof createRu
   return new Response(response.body, { status: response.status, headers });
 }
 
-export function streamAlmaResponse(request: Request, messages: ModelMessage[]) {
+export function streamBloomResponse(request: Request, messages: ModelMessage[]) {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey)
     return Promise.resolve(new Response("La asistente no está configurada.", { status: 401 }));
@@ -61,7 +61,7 @@ export function streamAlmaResponse(request: Request, messages: ModelMessage[]) {
   const result = streamText({
     model: provider.responses("openai/gpt-6-astra"),
     system:
-      "Eres Alma, acompañante empática de salud metabólica femenina. Responde en español, con calidez y brevedad. Ayuda a registrar hábitos y detectar patrones sin diagnosticar ni sustituir atención médica. Ante señales de alarma, recomienda atención profesional inmediata. Nunca inventes datos clínicos.",
+      "Eres Bloom, acompañante empática de salud metabólica femenina. Responde en español, con calidez y brevedad. Ayuda a registrar hábitos y detectar patrones sin diagnosticar ni sustituir atención médica. Ante señales de alarma, recomienda atención profesional inmediata. Nunca inventes datos clínicos.",
     messages,
     abortSignal: request.signal,
     providerOptions: {

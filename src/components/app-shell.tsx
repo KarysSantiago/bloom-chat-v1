@@ -11,12 +11,12 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
-import almaMark from "@/assets/alma-mark.png";
+import bloomMark from "@/assets/alma-mark.png";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { to: "/", label: "Alma", icon: Bot },
+  { to: "/", label: "Bloom", icon: Bot },
   { to: "/dashboard", label: "Mi salud", icon: ChartNoAxesCombined },
   { to: "/periodo", label: "Periodo", icon: HeartPulse },
   { to: "/animo", label: "Ánimo", icon: Smile },
@@ -34,14 +34,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <img
-              src={almaMark}
+              src={bloomMark}
               alt=""
               width={1024}
               height={1024}
               className="size-10 object-contain"
             />
             <div>
-              <p className="font-display text-xl font-semibold leading-none">alma</p>
+              <p className="font-display text-xl font-semibold leading-none">bloom</p>
               <p className="mt-1 text-[10px] uppercase text-muted-foreground">Salud metabólica</p>
             </div>
           </Link>

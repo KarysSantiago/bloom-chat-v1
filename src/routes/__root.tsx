@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Alma — Salud metabólica" },
+      { title: "Bloom — Salud metabólica" },
       { name: "description", content: "Acompañamiento diario y privado para tu salud metabólica." },
-      { name: "author", content: "Alma" },
-      { property: "og:title", content: "Alma — Salud metabólica" },
+      { name: "author", content: "Bloom" },
+      { property: "og:title", content: "Bloom — Salud metabólica" },
       {
         property: "og:description",
         content: "Acompañamiento diario y privado para tu salud metabólica.",
