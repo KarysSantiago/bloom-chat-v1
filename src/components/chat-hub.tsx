@@ -4,7 +4,7 @@ import { Droplets, HeartHandshake, Mic, MoonStar, Salad, ShieldCheck } from "luc
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import almaMark from "@/assets/alma-mark.png";
+import bloomMark from "@/assets/alma-mark.png";
 import {
   Conversation,
   ConversationContent,
@@ -29,7 +29,7 @@ const welcome: UIMessage = {
   parts: [
     {
       type: "text",
-      text: "Hola, Andrea. ¿Cómo te sientes hoy? Puedo ayudarte a registrar cómo dormiste, tu alimentación, movimiento, periodo o estado de ánimo.",
+      text: "Hola, Andrea. Soy Bloom. ¿Cómo te sientes hoy? Puedo ayudarte a registrar cómo dormiste, tu alimentación, movimiento, periodo o estado de ánimo.",
     },
   ],
 };
@@ -61,7 +61,7 @@ export function ChatHub() {
     if (!busy) textareaRef.current?.focus();
   }, [busy]);
   useEffect(() => {
-    if (error) toast.error(error.message || "No pude conectar con Alma.");
+    if (error) toast.error(error.message || "No pude conectar con Bloom.");
   }, [error]);
 
   const submit = ({ text }: { text: string }) => {
@@ -80,15 +80,15 @@ export function ChatHub() {
         <div className="border-b px-5 py-5 sm:px-8">
           <div className="flex items-center gap-3">
             <img
-              src={almaMark}
-              alt="Alma"
+              src={bloomMark}
+              alt="Bloom"
               width={1024}
               height={1024}
               className="size-12 object-contain"
             />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-display text-2xl font-semibold">Tu espacio con Alma</h1>
+                <h1 className="font-display text-2xl font-semibold">Tu espacio con Bloom</h1>
                 <span className="rounded-full bg-mint px-2 py-1 text-[10px] font-semibold text-mint-foreground">
                   EN LÍNEA
                 </span>
@@ -113,13 +113,13 @@ export function ChatHub() {
             {status === "submitted" && (
               <div className="flex items-center gap-3">
                 <img
-                  src={almaMark}
+                  src={bloomMark}
                   alt=""
                   width={1024}
                   height={1024}
                   className="size-7 object-contain"
                 />
-                <Shimmer className="text-sm">Alma está pensando…</Shimmer>
+                <Shimmer className="text-sm">Bloom está pensando…</Shimmer>
               </div>
             )}
           </ConversationContent>
@@ -130,7 +130,7 @@ export function ChatHub() {
             <PromptInput onSubmit={submit} className="rounded-lg border-border bg-card shadow-soft">
               <PromptInputTextarea
                 ref={textareaRef}
-                aria-label="Mensaje para Alma"
+                aria-label="Mensaje para Bloom"
                 placeholder="Cuéntame cómo te sientes o qué quieres registrar…"
                 className="min-h-20"
               />
@@ -152,7 +152,7 @@ export function ChatHub() {
               </PromptInputFooter>
             </PromptInput>
             <p className="mt-2 text-center text-[11px] text-muted-foreground">
-              Alma acompaña tu bienestar, pero no reemplaza la valoración médica.
+              Bloom acompaña tu bienestar, pero no reemplaza la valoración médica.
             </p>
           </div>
         </div>

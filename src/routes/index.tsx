@@ -7,12 +7,12 @@ import { ChatHub } from "@/components/chat-hub";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Alma — Tu acompañante de salud metabólica" },
+      { title: "Bloom — Tu acompañante de salud metabólica" },
       {
         name: "description",
         content: "Conversación privada y seguimiento diario para tu bienestar metabólico.",
       },
-      { property: "og:title", content: "Alma — Tu acompañante de salud metabólica" },
+      { property: "og:title", content: "Bloom — Tu acompañante de salud metabólica" },
       {
         property: "og:description",
         content: "Conversación privada y seguimiento diario para tu bienestar metabólico.",

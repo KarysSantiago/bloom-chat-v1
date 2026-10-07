@@ -118,11 +118,11 @@ export function DashboardPage() {
     writeLocal("alma-metabolic-dashboard", next);
   };
   const exportReport = () => {
-    const report = `RESUMEN METABÓLICO — ALMA\n\nPeriodo analizado: ${range}\nCiclo: día 23, fase lútea\nAdherencia: ${metrics.adherence}%\nNutrición: ${metrics.calories} kcal, ${metrics.protein} g proteína, ${metrics.carbs} g carbohidratos, ${metrics.fiber} g fibra, ${metrics.fats} g grasas saludables, ${metrics.caffeine} mg cafeína\nActividad: ${metrics.activity} minutos\n\nResumen generado por la usuaria para revisión médica.`;
+    const report = `RESUMEN METABÓLICO — BLOOM\n\nPeriodo analizado: ${range}\nCiclo: día 23, fase lútea\nAdherencia: ${metrics.adherence}%\nNutrición: ${metrics.calories} kcal, ${metrics.protein} g proteína, ${metrics.carbs} g carbohidratos, ${metrics.fiber} g fibra, ${metrics.fats} g grasas saludables, ${metrics.caffeine} mg cafeína\nActividad: ${metrics.activity} minutos\n\nResumen generado por la usuaria para revisión médica.`;
     const url = URL.createObjectURL(new Blob([report], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "resumen-salud-alma.txt";
+    link.download = "resumen-salud-bloom.txt";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Resumen listo para compartir");
@@ -755,7 +755,7 @@ export function SettingsPage() {
       <PageHeading
         eyebrow="Preferencias"
         title="Configuración del sistema"
-        description="Tú controlas tus recordatorios, conexiones y lo que Alma recuerda."
+        description="Tú controlas tus recordatorios, conexiones y lo que Bloom recuerda."
       />
       <Section title="Tratamiento activo">
         <div className="grid gap-4 md:grid-cols-2">
@@ -850,13 +850,13 @@ export function SettingsPage() {
           </Setting>
         </div>
       </Section>
-      <Section title="Memorias de Alma">
+      <Section title="Memorias de Bloom">
         <div className="rounded-md border bg-card">
           <div className="flex gap-2 border-b p-4">
             <Input
               value={memory}
               onChange={(e) => setMemory(e.target.value)}
-              placeholder="Algo importante que Alma deba recordar"
+              placeholder="Algo importante que Bloom deba recordar"
             />
             <Button
               onClick={() => {
