@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnimoRouteImport } from './routes/animo'
 import { Route as ConfiguracionRouteImport } from './routes/configuracion'
 import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PeriodoRouteImport } from './routes/periodo'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -38,11 +37,6 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -64,7 +58,6 @@ export interface FileRoutesByFullPath {
   '/animo': typeof AnimoRoute
   '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/periodo': typeof PeriodoRoute
   '/api/chat': typeof ApiChatRoute
@@ -74,7 +67,6 @@ export interface FileRoutesByTo {
   '/animo': typeof AnimoRoute
   '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/periodo': typeof PeriodoRoute
   '/api/chat': typeof ApiChatRoute
@@ -85,7 +77,6 @@ export interface FileRoutesById {
   '/animo': typeof AnimoRoute
   '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/periodo': typeof PeriodoRoute
   '/api/chat': typeof ApiChatRoute
@@ -97,7 +88,6 @@ export interface FileRouteTypes {
     | '/animo'
     | '/configuracion'
     | '/dashboard'
-    | '/login'
     | '/perfil'
     | '/periodo'
     | '/api/chat'
@@ -107,7 +97,6 @@ export interface FileRouteTypes {
     | '/animo'
     | '/configuracion'
     | '/dashboard'
-    | '/login'
     | '/perfil'
     | '/periodo'
     | '/api/chat'
@@ -117,7 +106,6 @@ export interface FileRouteTypes {
     | '/animo'
     | '/configuracion'
     | '/dashboard'
-    | '/login'
     | '/perfil'
     | '/periodo'
     | '/api/chat'
@@ -128,7 +116,6 @@ export interface RootRouteChildren {
   AnimoRoute: typeof AnimoRoute
   ConfiguracionRoute: typeof ConfiguracionRoute
   DashboardRoute: typeof DashboardRoute
-  LoginRoute: typeof LoginRoute
   PerfilRoute: typeof PerfilRoute
   PeriodoRoute: typeof PeriodoRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -164,13 +151,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/perfil': {
       id: '/perfil'
       path: '/perfil'
@@ -200,7 +180,6 @@ const rootRouteChildren: RootRouteChildren = {
   AnimoRoute: AnimoRoute,
   ConfiguracionRoute: ConfiguracionRoute,
   DashboardRoute: DashboardRoute,
-  LoginRoute: LoginRoute,
   PerfilRoute: PerfilRoute,
   PeriodoRoute: PeriodoRoute,
   ApiChatRoute: ApiChatRoute,
