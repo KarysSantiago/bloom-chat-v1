@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DashboardPage } from "@/components/health-pages";
+import { DashboardPage } from "@/components/dashboard-page";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Mi salud — Bloom" },
-      { name: "description", content: "Resumen editable de salud metabólica." },
-      { property: "og:title", content: "Mi salud — Bloom" },
-      { property: "og:description", content: "Resumen editable de salud metabólica." },
+      { title: "Tablero de adherencia — Bloom" },
+      { name: "description", content: "Adherencia a planes médicos, nutrición, actividad y ánimo." },
+      { property: "og:title", content: "Tablero de adherencia — Bloom" },
+      { property: "og:description", content: "Adherencia a planes médicos, nutrición, actividad y ánimo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

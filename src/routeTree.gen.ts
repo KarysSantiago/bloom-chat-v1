@@ -10,26 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AnimoRouteImport } from './routes/animo'
-import { Route as ConfiguracionRouteImport } from './routes/configuracion'
 import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as PerfilRouteImport } from './routes/perfil'
-import { Route as PeriodoRouteImport } from './routes/periodo'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MedicoRouteImport } from './routes/medico'
+import { Route as MemoriasRouteImport } from './routes/memorias'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AnimoRoute = AnimoRouteImport.update({
-  id: '/animo',
-  path: '/animo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConfiguracionRoute = ConfiguracionRouteImport.update({
-  id: '/configuracion',
-  path: '/configuracion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -37,88 +25,58 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PerfilRoute = PerfilRouteImport.update({
-  id: '/perfil',
-  path: '/perfil',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PeriodoRoute = PeriodoRouteImport.update({
-  id: '/periodo',
-  path: '/periodo',
+const MedicoRoute = MedicoRouteImport.update({
+  id: '/medico',
+  path: '/medico',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
+const MemoriasRoute = MemoriasRouteImport.update({
+  id: '/memorias',
+  path: '/memorias',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/animo': typeof AnimoRoute
-  '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/perfil': typeof PerfilRoute
-  '/periodo': typeof PeriodoRoute
-  '/api/chat': typeof ApiChatRoute
+  '/login': typeof LoginRoute
+  '/medico': typeof MedicoRoute
+  '/memorias': typeof MemoriasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/animo': typeof AnimoRoute
-  '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/perfil': typeof PerfilRoute
-  '/periodo': typeof PeriodoRoute
-  '/api/chat': typeof ApiChatRoute
+  '/login': typeof LoginRoute
+  '/medico': typeof MedicoRoute
+  '/memorias': typeof MemoriasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/animo': typeof AnimoRoute
-  '/configuracion': typeof ConfiguracionRoute
   '/dashboard': typeof DashboardRoute
-  '/perfil': typeof PerfilRoute
-  '/periodo': typeof PeriodoRoute
-  '/api/chat': typeof ApiChatRoute
+  '/login': typeof LoginRoute
+  '/medico': typeof MedicoRoute
+  '/memorias': typeof MemoriasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/animo'
-    | '/configuracion'
-    | '/dashboard'
-    | '/perfil'
-    | '/periodo'
-    | '/api/chat'
+  fullPaths: '/' | '/dashboard' | '/login' | '/medico' | '/memorias'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/animo'
-    | '/configuracion'
-    | '/dashboard'
-    | '/perfil'
-    | '/periodo'
-    | '/api/chat'
-  id:
-    | '__root__'
-    | '/'
-    | '/animo'
-    | '/configuracion'
-    | '/dashboard'
-    | '/perfil'
-    | '/periodo'
-    | '/api/chat'
+  to: '/' | '/dashboard' | '/login' | '/medico' | '/memorias'
+  id: '__root__' | '/' | '/dashboard' | '/login' | '/medico' | '/memorias'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AnimoRoute: typeof AnimoRoute
-  ConfiguracionRoute: typeof ConfiguracionRoute
   DashboardRoute: typeof DashboardRoute
-  PerfilRoute: typeof PerfilRoute
-  PeriodoRoute: typeof PeriodoRoute
-  ApiChatRoute: typeof ApiChatRoute
+  LoginRoute: typeof LoginRoute
+  MedicoRoute: typeof MedicoRoute
+  MemoriasRoute: typeof MemoriasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -130,20 +88,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/animo': {
-      id: '/animo'
-      path: '/animo'
-      fullPath: '/animo'
-      preLoaderRoute: typeof AnimoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/configuracion': {
-      id: '/configuracion'
-      path: '/configuracion'
-      fullPath: '/configuracion'
-      preLoaderRoute: typeof ConfiguracionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -151,25 +95,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/perfil': {
-      id: '/perfil'
-      path: '/perfil'
-      fullPath: '/perfil'
-      preLoaderRoute: typeof PerfilRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/periodo': {
-      id: '/periodo'
-      path: '/periodo'
-      fullPath: '/periodo'
-      preLoaderRoute: typeof PeriodoRouteImport
+    '/medico': {
+      id: '/medico'
+      path: '/medico'
+      fullPath: '/medico'
+      preLoaderRoute: typeof MedicoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
+    '/memorias': {
+      id: '/memorias'
+      path: '/memorias'
+      fullPath: '/memorias'
+      preLoaderRoute: typeof MemoriasRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -177,12 +121,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AnimoRoute: AnimoRoute,
-  ConfiguracionRoute: ConfiguracionRoute,
   DashboardRoute: DashboardRoute,
-  PerfilRoute: PerfilRoute,
-  PeriodoRoute: PeriodoRoute,
-  ApiChatRoute: ApiChatRoute,
+  LoginRoute: LoginRoute,
+  MedicoRoute: MedicoRoute,
+  MemoriasRoute: MemoriasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
