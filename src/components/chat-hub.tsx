@@ -1,231 +1,134 @@
-import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, type UIMessage } from "ai";
-import { Droplets, HeartHandshake, Mic, MoonStar, Salad, ShieldCheck } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, Mic, Send, Square } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-
 import bloomMark from "@/assets/alma-mark.png";
-import {
-  Conversation,
-  ConversationContent,
-  ConversationScrollButton,
-} from "@/components/ai-elements/conversation";
-import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
-import {
-  PromptInput,
-  PromptInputButton,
-  PromptInputFooter,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputTools,
-} from "@/components/ai-elements/prompt-input";
-import { Shimmer } from "@/components/ai-elements/shimmer";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { apiFetch, demoChat, isDemoMode, type ChatResponse } from "@/lib/api";
 
-const CHAT_KEY = "alma-chat-v1";
-const welcome: UIMessage = {
-  id: "alma-welcome",
-  role: "assistant",
-  parts: [
-    {
-      type: "text",
-      text: "Hola, Andrea. Soy Bloom. ¿Cómo te sientes hoy? Puedo ayudarte a registrar cómo dormiste, tu alimentación, movimiento, periodo o estado de ánimo.",
-    },
-  ],
-};
+type Msg = { id: string; role: "user" | "assistant"; text: string; subagent?: string; red_flag?: boolean };
+const CHAT_KEY = "bloom-chat-v2";
+const subagentLabel: Record<string, string> = { nutricion: "Nutrición", salud: "Salud", memorias: "Memorias", experto: "Experto" };
+const welcome: Msg = { id: "welcome", role: "assistant", text: "Hola, soy Bloom. ¿Cómo te sientes hoy? Puedes escribirme o enviarme una nota de voz." };
 
-export function ChatHub() {
-  const [initialMessages] = useState<UIMessage[]>(() => {
-    if (typeof window === "undefined") return [welcome];
-    try {
-      const value = localStorage.getItem(CHAT_KEY);
-      return value ? (JSON.parse(value) as UIMessage[]) : [welcome];
-    } catch {
-      return [welcome];
-    }
+function toBase64(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] ?? "");
+    r.onerror = reject;
+    r.readAsDataURL(blob);
   });
-  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
-  const { messages, sendMessage, status, stop, error } = useChat({
-    id: "alma",
-    messages: initialMessages,
-    transport,
-  });
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const busy = status === "submitted" || status === "streaming";
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && messages.length)
-      localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
-  }, [messages]);
-  useEffect(() => {
-    if (!busy) textareaRef.current?.focus();
-  }, [busy]);
-  useEffect(() => {
-    if (error) toast.error(error.message || "No pude conectar con Bloom.");
-  }, [error]);
-
-  const submit = ({ text }: { text: string }) => {
-    const clean = text.trim();
-    if (!clean || busy) return;
-    void sendMessage({ text: clean });
-  };
-  const quick = (text: string, confirmation: string) => {
-    void sendMessage({ text });
-    toast.success(confirmation);
-  };
-
-  return (
-    <div className="mx-auto grid min-h-[calc(100vh-4.5rem)] max-w-7xl lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section className="flex min-h-[calc(100vh-4.5rem)] min-w-0 flex-col border-border lg:border-r">
-        <div className="border-b px-5 py-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <img
-              src={bloomMark}
-              alt="Bloom"
-              width={1024}
-              height={1024}
-              className="size-12 object-contain"
-            />
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-2xl font-semibold">Tu espacio con Bloom</h1>
-                <span className="rounded-full bg-mint px-2 py-1 text-[10px] font-semibold text-mint-foreground">
-                  EN LÍNEA
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground">Acompañamiento cercano, sin juicios.</p>
-            </div>
-          </div>
-        </div>
-        <Conversation className="min-h-0 flex-1">
-          <ConversationContent className="mx-auto w-full max-w-3xl gap-6 px-5 py-8 sm:px-8">
-            {messages.map((message) => (
-              <Message from={message.role} key={message.id}>
-                <MessageContent>
-                  {message.parts.map((part, index) =>
-                    part.type === "text" ? (
-                      <MessageResponse key={index}>{part.text}</MessageResponse>
-                    ) : null,
-                  )}
-                </MessageContent>
-              </Message>
-            ))}
-            {status === "submitted" && (
-              <div className="flex items-center gap-3">
-                <img
-                  src={bloomMark}
-                  alt=""
-                  width={1024}
-                  height={1024}
-                  className="size-7 object-contain"
-                />
-                <Shimmer className="text-sm">Bloom está pensando…</Shimmer>
-              </div>
-            )}
-          </ConversationContent>
-          <ConversationScrollButton />
-        </Conversation>
-        <div className="border-t bg-background/95 px-4 py-4 sm:px-8">
-          <div className="mx-auto max-w-3xl">
-            <PromptInput onSubmit={submit} className="rounded-lg border-border bg-card shadow-soft">
-              <PromptInputTextarea
-                ref={textareaRef}
-                aria-label="Mensaje para Bloom"
-                placeholder="Cuéntame cómo te sientes o qué quieres registrar…"
-                className="min-h-20"
-              />
-              <PromptInputFooter>
-                <PromptInputTools>
-                  <PromptInputButton
-                    tooltip="Grabar nota de voz"
-                    onClick={() =>
-                      toast("La nota de voz está lista para simularse en este prototipo.")
-                    }
-                  >
-                    <Mic />
-                  </PromptInputButton>
-                  <span className="hidden text-xs text-muted-foreground sm:inline">
-                    Tu información se guarda en este dispositivo
-                  </span>
-                </PromptInputTools>
-                <PromptInputSubmit status={status} onStop={stop} disabled={!busy && false} />
-              </PromptInputFooter>
-            </PromptInput>
-            <p className="mt-2 text-center text-[11px] text-muted-foreground">
-              Bloom acompaña tu bienestar, pero no reemplaza la valoración médica.
-            </p>
-          </div>
-        </div>
-      </section>
-      <aside className="hidden bg-warm/60 p-6 lg:block">
-        <p className="text-xs font-semibold uppercase text-muted-foreground">Registro rápido</p>
-        <div className="mt-4 grid gap-3">
-          <Quick
-            icon={<Droplets />}
-            title="Agua"
-            detail="0 de 8 vasos"
-            action="+ 1 vaso"
-            onClick={() => quick("Tomé un vaso de agua.", "Agua registrada 🟢")}
-          />
-          <Quick
-            icon={<Salad />}
-            title="Alimentación"
-            detail="Siguiente: comida"
-            action="Registrar"
-            onClick={() => quick("Quiero registrar mi comida.", "Registro iniciado")}
-          />
-          <Quick
-            icon={<MoonStar />}
-            title="Sueño"
-            detail="7 h 20 min anoche"
-            action="Editar"
-            onClick={() => toast("Puedes ajustar el sueño desde Mi salud.")}
-          />
-        </div>
-        <div className="mt-8 border-l-2 border-primary pl-4">
-          <p className="text-xs font-semibold text-primary">UN PEQUEÑO RECORDATORIO</p>
-          <p className="mt-2 text-sm leading-6">
-            Una caminata suave después de comer puede apoyar tu respuesta de glucosa.
-          </p>
-        </div>
-        <div className="mt-8 flex items-start gap-3 rounded-md bg-card p-4 shadow-soft">
-          <ShieldCheck className="mt-0.5 size-5 text-primary" />
-          <div>
-            <p className="text-sm font-medium">Privado por diseño</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Tu conversación permanece en este navegador.
-            </p>
-          </div>
-        </div>
-      </aside>
-    </div>
-  );
 }
 
-function Quick({
-  icon,
-  title,
-  detail,
-  action,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  detail: string;
-  action: string;
-  onClick: () => void;
-}) {
+export function ChatHub() {
+  const [messages, setMessages] = useState<Msg[]>([welcome]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const recorder = useRef<MediaRecorder | null>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CHAT_KEY);
+      if (saved) setMessages(JSON.parse(saved) as Msg[]);
+    } catch { /* ignore */ }
+  }, []);
+  useEffect(() => {
+    if (messages.length > 1) localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const send = async (payload: { message: string; audio_base64?: string; mime_type?: string }, shown: string) => {
+    setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", text: shown }]);
+    setBusy(true);
+    try {
+      const res = isDemoMode
+        ? demoChat(payload.message)
+        : await apiFetch<ChatResponse>("/api/v1/chat", { method: "POST", body: JSON.stringify(payload) });
+      setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", text: res.reply, subagent: res.subagent, red_flag: res.red_flag }]);
+      if (res.toast_message) toast.success(res.toast_message);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "No pude conectar con Bloom.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const clean = text.trim();
+    if (!clean || busy) return;
+    setText("");
+    void send({ message: clean }, clean);
+  };
+
+  const toggleRecording = async () => {
+    if (recording) return recorder.current?.stop();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+      rec.ondataavailable = (ev) => chunks.push(ev.data);
+      rec.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setRecording(false);
+        const blob = new Blob(chunks, { type: rec.mimeType });
+        void send({ message: "", audio_base64: await toBase64(blob), mime_type: rec.mimeType }, "🎙️ Nota de voz");
+      };
+      recorder.current = rec;
+      rec.start();
+      setRecording(true);
+    } catch {
+      toast.error("No se pudo acceder al micrófono.");
+    }
+  };
+
   return (
-    <div className="rounded-md border bg-card p-4 shadow-soft">
-      <div className="flex items-start justify-between">
-        <span className="text-primary [&>svg]:size-5">{icon}</span>
-        <HeartHandshake className="size-4 text-blush-foreground" />
+    <div className="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-3xl flex-col">
+      <div className="flex items-center gap-3 border-b px-5 py-5">
+        <img src={bloomMark} alt="Bloom" width={1024} height={1024} className="size-12 object-contain" />
+        <div>
+          <h1 className="font-display text-2xl font-semibold">Tu espacio con Bloom</h1>
+          <p className="text-sm text-muted-foreground">Acompañamiento cercano, sin juicios.</p>
+        </div>
       </div>
-      <p className="mt-3 text-sm font-semibold">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{detail}</p>
-      <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={onClick}>
-        {action}
-      </Button>
+      <div className="flex-1 space-y-4 overflow-y-auto px-5 py-6">
+        {messages.map((m) => (
+          <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
+            <div className={m.role === "user" ? "max-w-[80%] rounded-lg bg-primary px-4 py-3 text-sm text-primary-foreground" : "max-w-[85%] space-y-2"}>
+              {m.role === "assistant" && m.subagent && <Badge variant="secondary" className="text-[10px]">{subagentLabel[m.subagent] ?? m.subagent}</Badge>}
+              {m.red_flag && (
+                <div role="alert" className="flex gap-2 rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive">
+                  <AlertTriangle className="size-5 shrink-0" />
+                  <span><strong>Atención médica inmediata.</strong> Acude a urgencias o contacta a tu médico ahora.</span>
+                </div>
+              )}
+              <p className={m.role === "assistant" ? "rounded-lg bg-card px-4 py-3 text-sm shadow-soft" : ""}>{m.text}</p>
+            </div>
+          </div>
+        ))}
+        {busy && <p className="text-sm text-muted-foreground">Bloom está pensando…</p>}
+        <div ref={endRef} />
+      </div>
+      <form onSubmit={submit} className="border-t bg-background/95 p-4">
+        <div className="flex items-end gap-2 rounded-lg border bg-card p-2 shadow-soft">
+          <Textarea
+            aria-label="Mensaje para Bloom"
+            placeholder="Cuéntame cómo te sientes o qué quieres registrar…"
+            className="min-h-14 resize-none border-0 shadow-none focus-visible:ring-0"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
+          />
+          <Button type="button" variant={recording ? "destructive" : "ghost"} size="icon" aria-label={recording ? "Detener grabación" : "Grabar nota de voz"} onClick={() => void toggleRecording()} disabled={busy}>
+            {recording ? <Square /> : <Mic />}
+          </Button>
+          <Button type="submit" size="icon" aria-label="Enviar" disabled={busy || !text.trim()}><Send /></Button>
+        </div>
+        <p className="mt-2 text-center text-[11px] text-muted-foreground">Bloom acompaña tu bienestar, pero no reemplaza la valoración médica.</p>
+      </form>
     </div>
   );
 }

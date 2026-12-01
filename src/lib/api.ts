@@ -1,5 +1,5 @@
 // Cliente REST para el backend n8n de Bloom. Si no hay VITE_N8N_BASE_URL se usa modo demo.
-export const N8N_BASE_URL = (import.meta.env.VITE_N8N_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+export const N8N_BASE_URL = (import.meta.env["VITE_N8N_BASE_URL"] as string | undefined)?.replace(/\/$/, "") ?? "";
 export const isDemoMode = !N8N_BASE_URL;
 
 export const TOKEN_KEY = "bloom_token";

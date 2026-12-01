@@ -11,5 +11,6 @@
 
 <!-- LOVABLE:END -->
 
-- Keep health and chat records browser-local unless the user explicitly requests cloud persistence, because this app simulates private local authentication.
 - Keep shared navigation in the root shell and each major health area on its own route, because sections must remain directly addressable.
+- All health data and auth go through the n8n REST API in src/lib/api.ts (JWT in localStorage `bloom_token`); with no VITE_N8N_BASE_URL the app runs on demo data with identical JSON shapes, because the user chose n8n as the official backend.
+- Router uses hash history in the browser so URLs are #/path, because the user targets static hosting.
