@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiFetch, demoDashboard, isDemoMode, type Dashboard, type Objetivo } from "@/lib/api";
-import { replaceReviewedRecord, type RecordGroup } from "@/lib/dashboard-review";
+import { applyReviews, replaceReviewedRecord, saveReview, type RecordGroup } from "@/lib/dashboard-review";
 
 const estadoIcon: Record<Objetivo["estado"], React.ReactNode> = {
   cumplido: <CircleCheck className="size-4 text-success" />,
@@ -26,7 +26,7 @@ export function DashboardPage() {
     setEditing(null);
     setData(null);
     if (isDemoMode) {
-      demoData.current ??= demoDashboard(Number(days));
+      demoData.current ??= applyReviews(demoDashboard(Number(days)));
       setData(demoData.current);
       return;
     }
@@ -56,7 +56,7 @@ export function DashboardPage() {
         <>
           <div className="rounded-lg border bg-lavender/30 p-4">
             <p className="text-sm font-medium">Revisión humana de tus registros</p>
-            <p className="mt-1 text-sm text-muted-foreground">Usa «Editar registros» en nutrición, actividad o ánimo para revisar y corregir los datos de cada fecha.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Usa «Editar registros» en nutrición, actividad o ánimo para revisar y corregir los datos de cada fecha. Tus correcciones se guardan en este navegador.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <Kpi icon={<Target />} label="Adherencia general" value={`${data.puntaje_adherencia_general}%`}>
@@ -136,9 +136,10 @@ export function DashboardPage() {
             if (!isDemoMode) return;
             const updated = replaceReviewedRecord(data, editing, index, record);
             demoData.current = updated;
+            saveReview(editing, record);
             setData(updated);
             setEditing(null);
-            toast.success("Corrección aplicada en modo demo");
+            toast.success("Corrección guardada en este navegador");
           }} />}
         </>
       )}

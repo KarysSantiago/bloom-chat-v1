@@ -69,7 +69,7 @@ export function DashboardRecordEditor({ group, data, demo, onClose, onSave }: {
             </div>
           )}
           <p className="rounded-md bg-lavender/50 p-3 text-sm text-muted-foreground">
-            {demo ? "Modo demo: las correcciones se aplican solo durante esta visita. No se envían a n8n y se pierden al recargar." : "El guardado de correcciones aún no está conectado a n8n. Puedes revisar los campos, pero no guardar cambios reales todavía."}
+            {demo ? "Modo demo: tus correcciones se guardan en este navegador y siguen visibles al recargar. No se envían a n8n." : "El guardado de correcciones aún no está conectado a n8n. Puedes revisar los campos, pero no guardar cambios reales todavía."}
           </p>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter className="gap-2">
